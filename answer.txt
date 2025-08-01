@@ -1,0 +1,27 @@
+WARP SOFTWARE ENGINEER APPLICATION CHALLENGE - SOLUTION
+========================================================
+
+Part 1: Security Code (format: ABC-123-XYZ)
+Answer: XRT-421-ZQP
+
+Part 2: Link to Warp Shared Block containing the command
+Command used to solve the challenge:
+
+awk '!/^#/ && !/^$/ && !/^SYSTEM:/ && !/^CONFIG:/ && !/^CHECKSUM:/ && !/^CHECKPOINT:/ && !/^Internal review/ { split($0, fields, "|"); gsub(/^[ \t]+|[ \t]+$/, "", fields[3]); gsub(/^[ \t]+|[ \t]+$/, "", fields[4]); gsub(/^[ \t]+|[ \t]+$/, "", fields[6]); gsub(/^[ \t]+|[ \t]+$/, "", fields[8]); if (fields[3] == "Mars" && fields[4] == "Completed") { duration_num = int(fields[6]); if (duration_num > max_duration) { max_duration = duration_num; longest_security_code = fields[8]; } } } END { print longest_security_code }' space_missions.log
+
+VERIFICATION:
+============
+Mission Details:
+- Mission ID: WGU-0200
+- Date: 2065-06-05
+- Destination: Mars
+- Status: Completed
+- Duration: 1629 days (longest among all successful Mars missions)
+- Security Code: XRT-421-ZQP
+
+The solution correctly identifies the longest successful Mars mission from the space_missions.log file by:
+1. Filtering out comment lines and system information
+2. Parsing pipe-delimited fields with proper whitespace trimming
+3. Filtering for Mars destination and "Completed" status
+4. Finding the mission with maximum duration (1629 days)
+5. Extracting the security code in the required ABC-123-XYZ format
